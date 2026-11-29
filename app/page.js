@@ -207,7 +207,7 @@ export default function Home() {
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      try { setState(JSON.parse(saved)); } catch { setState(seedState); }
+      try { const parsed = JSON.parse(saved); setState({ ...seedState, ...(parsed && typeof parsed === "object" ? parsed : {}) }); } catch { setState(seedState); }
     }
     const savedSession = window.localStorage.getItem(SESSION_KEY);
     if (savedSession) { try { setSession(JSON.parse(savedSession)); } catch { setSession(null); } }
@@ -226,10 +226,6 @@ export default function Home() {
     } else setSavedIds([]);
   }, [session]);
 
-  useEffect(() => {
-    if ((tab === "list" && role !== "owner" && role !== "admin") || (tab === "accounts" && role !== "owner" && role !== "manager" && role !== "member" && role !== "admin") || (tab === "admin" && role !== "admin")) setTab("find");
-  }, [role, tab]);
-
   const role = session ? session.role : "visitor";
   const isAdmin = role === "admin";
   const isSuperAdmin = isAdmin;
@@ -243,6 +239,10 @@ export default function Home() {
   const canManageMembers = isOwner || isSuperAdmin;
   const canManageOwnerMoney = isOwner || isSuperAdmin;
   const activeRole = ROLES.find((r) => r.id === role) || { label: "ভিজিটর", desc: "লগইন ছাড়াই সিট দেখা যাবে; সেভ ও বার্তার জন্য অ্যাকাউন্ট লাগবে" };
+
+  useEffect(() => {
+    if ((tab === "list" && role !== "owner" && role !== "admin") || (tab === "accounts" && role !== "owner" && role !== "manager" && role !== "member" && role !== "admin") || (tab === "admin" && role !== "admin")) setTab("find");
+  }, [role, tab]);
 
   const listings = useMemo(() => state.listings.map((item) => ({ ...item, total: Number(item.rent) + Number(item.meal) + Number(item.bills) })), [state.listings]);
   const filtered = listings.filter((item) => {
@@ -488,8 +488,8 @@ export default function Home() {
   const homeJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", name: "মেস খুঁজি | Mess Khuji", url: "https://messkhuji.vercel.app/", inLanguage: "bn-BD", description: "রংপুরে মেসের খালি সিট খোঁজা, মেস লিস্টিং ও মেসের হিসাবের প্ল্যাটফর্ম।" },
-      { "@type": "Organization", name: "মেস খুঁজি", alternateName: "Mess Khuji", url: "https://messkhuji.vercel.app/", logo: "https://messkhuji.vercel.app/logo.png", areaServed: "Rangpur, Bangladesh" },
+      { "@type": "WebSite", name: "মেস খুঁজি | Mess Khuji", url: "https://messkhujii.vercel.app/", inLanguage: "bn-BD", description: "রংপুরে মেসের খালি সিট খোঁজা, মেস লিস্টিং ও মেসের হিসাবের প্ল্যাটফর্ম।" },
+      { "@type": "Organization", name: "মেস খুঁজি", alternateName: "Mess Khuji", url: "https://messkhujii.vercel.app/", logo: "https://messkhujii.vercel.app/logo.png", areaServed: "Rangpur, Bangladesh" },
       { "@type": "FAQPage", mainEntity: [
         { "@type": "Question", name: "রংপুরে মেসের খালি সিট কীভাবে খুঁজবো?", acceptedAnswer: { "@type": "Answer", text: "মেস খুঁজিতে এলাকা লিখে খুঁজুন, সর্বোচ্চ মাসিক খরচ ঠিক করুন এবং শুধু খালি সিট অপশন চালু রাখুন। প্রতিটি লিস্টিংয়ে ভাড়া, খাবার ও বিল মিলিয়ে মোট খরচ দেখা যায়।" } },
         { "@type": "Question", name: "মেসের মোট মাসিক খরচে কী কী থাকে?", acceptedAnswer: { "@type": "Answer", text: "সিট ভাড়া, খাবার বা মিলের খরচ এবং বিদ্যুৎ, গ্যাস, WiFi ও খালার বিলের ভাগ — এই তিনটি মিলিয়ে মোট মাসিক খরচ হয়।" } },

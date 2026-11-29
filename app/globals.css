@@ -1,4 +1,4 @@
-:root { --teal:#0d7ea6; --blue:#0a4f73; --ink:#0b2f42; --muted:#55707c; --bg:#f2f9fa; --card:#fff; --line:#d5e9ec; }
+:root { --teal:#0d7ea6; --blue:#0a4f73; --ink:#0b2f42; --muted:#55707c; --bg:#f2f9fa; --card:#fff; --line:#d5e9ec; --font-bangla-logo:"Baloo Da 2"; --font-english-logo:Fredoka; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
 a { color:var(--blue); font-weight:700; }

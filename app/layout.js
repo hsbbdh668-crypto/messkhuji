@@ -1,11 +1,7 @@
 import "./globals.css";
-import { Baloo_Da_2, Fredoka } from "next/font/google";
-
-const banglaLogoFont = Baloo_Da_2({ subsets: ["bengali"], weight: ["700", "800"], variable: "--font-bangla-logo", display: "swap" });
-const englishLogoFont = Fredoka({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-english-logo", display: "swap" });
 
 export const metadata = {
-  metadataBase: new URL("https://messkhuji.vercel.app"),
+  metadataBase: new URL("https://messkhujii.vercel.app"),
   title: {
     default: "মেস খুঁজি | রংপুরে মেসের সিট, ছাত্র মেস ও মেস হিসাব",
     template: "%s | মেস খুঁজি"
@@ -16,7 +12,7 @@ export const metadata = {
   openGraph: {
     title: "মেস খুঁজি | রংপুরে মেসের সিট, ছাত্র মেস ও মেস হিসাব",
     description: "রংপুরে মেসের খালি সিট খুঁজুন মোট মাসিক খরচসহ। মেস লিস্টিং ও মেসের হিসাব একসাথে।",
-    url: "https://messkhuji.vercel.app/",
+    url: "https://messkhujii.vercel.app/",
     siteName: "মেস খুঁজি | Mess Khuji",
     locale: "bn_BD",
     type: "website",
@@ -34,7 +30,12 @@ export const viewport = { themeColor: "#0d7ea6" };
 export default function RootLayout({ children }) {
   return (
     <html lang="bn">
-      <body className={`${banglaLogoFont.variable} ${englishLogoFont.variable}`}>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

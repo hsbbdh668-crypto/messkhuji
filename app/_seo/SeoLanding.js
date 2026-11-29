@@ -5,10 +5,10 @@ export default function SeoLanding({ page }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", name: page.title, description: page.description, url: `https://messkhuji.vercel.app${page.path}`, inLanguage: "bn-BD", isPartOf: { "@type": "WebSite", name: "মেস খুঁজি | Mess Khuji", url: "https://messkhuji.vercel.app/" } },
+      { "@type": "WebPage", name: page.title, description: page.description, url: `https://messkhujii.vercel.app${page.path}`, inLanguage: "bn-BD", isPartOf: { "@type": "WebSite", name: "মেস খুঁজি | Mess Khuji", url: "https://messkhujii.vercel.app/" } },
       { "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "মেস খুঁজি", item: "https://messkhuji.vercel.app/" },
-        { "@type": "ListItem", position: 2, name: page.title, item: `https://messkhuji.vercel.app${page.path}` }
+        { "@type": "ListItem", position: 1, name: "মেস খুঁজি", item: "https://messkhujii.vercel.app/" },
+        { "@type": "ListItem", position: 2, name: page.title, item: `https://messkhujii.vercel.app${page.path}` }
       ] },
       { "@type": "FAQPage", mainEntity: page.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) }
     ]
